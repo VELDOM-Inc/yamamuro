@@ -1,0 +1,26 @@
+@use "../global" as *;
+
+.l-services-recommend {
+  margin-top: rm(150);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-services-flow {
+  margin-top: rm(150);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-services-results {
+  margin-top: rm(150);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-services-difference {
+  margin-top: rm(180);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}

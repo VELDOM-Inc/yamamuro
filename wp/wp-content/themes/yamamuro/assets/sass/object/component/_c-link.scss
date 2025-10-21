@@ -1,0 +1,96 @@
+@use "../../global" as *;
+
+.c-link {
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(36 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  display: inline-block;
+  padding-right: rm(65);
+  position: relative;
+  transition: color 0.3s ease;
+  @include mq() {
+    font-size: rm(16);
+  }
+}
+.c-link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(8);
+  transform: translateY(-50%);
+  width: rm(32);
+  height: rm(32);
+  background-color: var(--color-green);
+  border-radius: rm(9999);
+  transition: all 0.3s ease;
+}
+.c-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(19);
+  transform: translateY(-50%);
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  mask-position: center center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background: var(--color-accent);
+  width: rm(32);
+  height: rm(16);
+  transition: all 0.3s ease;
+}
+@include hover() {
+  .c-link:hover {
+    color: var(--color-accent);
+  }
+  .c-link:hover::before {
+    transform: translateY(-50%) translateX(rm(8));
+  }
+  .c-link:hover::after {
+    transform: translateY(-50%) translateX(rm(8));
+  }
+}
+
+/*=====================
+ .c-link._white
+=====================*/
+.c-link._white {
+  color: var(--color-white);
+}
+.c-link._white::after {
+  background-color: var(--color-white);
+}
+.c-link._white:hover {
+  color: var(--color-white);
+}
+
+/*=====================
+ .c-link._reverse
+=====================*/
+.c-link._reverse {
+  padding-right: 0;
+  // padding-left: rm(65);
+}
+.c-link._reverse::before {
+  right: auto;
+  left: rm(8);
+}
+.c-link._reverse::after {
+  right: auto;
+  left: rm(19);
+  transform: translateY(-50%) rotate(180deg);
+}
+.c-link._reverse .c-link__text {
+  padding-left: rm(65);
+  z-index: 1;
+  position: relative;
+}
+@include hover() {
+  .c-link._reverse:hover::before {
+    transform: translateY(-50%) translateX(rm(-8));
+  }
+  .c-link._reverse:hover::after {
+    transform: translateY(-50%) translateX(rm(-8)) rotate(180deg);
+  }
+}

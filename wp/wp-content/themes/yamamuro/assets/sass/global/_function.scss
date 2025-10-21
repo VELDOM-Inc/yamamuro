@@ -1,0 +1,42 @@
+@use "sass:math";
+
+// 数値のみを取り出す
+@function strip-unit($number) {
+  @if type-of($number) == "number" and not unitless($number) {
+    @return math.div($number, $number * 0 + 1);
+  }
+  @return $number;
+}
+
+@function vw($window_width, $size) {
+  @return math.div($size, $window_width) * 100vw;
+}
+
+// remへの計算式（16pxを基準としている。10pxを基準とする場合は16を10に変更する）
+@function rm($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+// z-indexの計算式
+$z-index-map: (
+  background: -1,
+  base: 1,
+  header: 100,
+  drawer: 200,
+  logo: 300,
+);
+
+@function z-index($name: "base") {
+  @return map-get($z-index-map, $name);
+}
+
+@function urlPath($path) {
+  @return url($path);
+}
+
+// ホバーが有効なデバイスのみに適用
+@mixin hover() {
+  @media (any-hover: hover) {
+    @content;
+  }
+}

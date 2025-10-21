@@ -1,0 +1,59 @@
+@use "../../global" as *;
+@use "sass:math";
+
+@function pxToRem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@for $i from 1 through 100 {
+  // Margin
+  .u-mt-#{$i} {
+    margin-top: pxToRem($i);
+  }
+  .u-mb-#{$i} {
+    margin-bottom: pxToRem($i);
+  }
+  .u-ml-#{$i} {
+    margin-left: pxToRem($i);
+  }
+  .u-mr-#{$i} {
+    margin-right: pxToRem($i);
+  }
+
+  // Padding
+  .u-pt-#{$i} {
+    padding-top: pxToRem($i);
+  }
+  .u-pb-#{$i} {
+    padding-bottom: pxToRem($i);
+  }
+  .u-pl-#{$i} {
+    padding-left: pxToRem($i);
+  }
+  .u-pr-#{$i} {
+    padding-right: pxToRem($i);
+  }
+
+  // Margin Inline/Block
+  .u-mi-#{$i} {
+    margin-inline: pxToRem($i);
+  }
+  .u-mb-#{$i} {
+    margin-block: pxToRem($i);
+  }
+
+  // Padding Inline/Block
+  .u-pi-#{$i} {
+    padding-inline: pxToRem($i);
+  }
+  .u-pb-#{$i} {
+    padding-block: pxToRem($i);
+  }
+}
+
+.u-mi-a {
+  margin-inline: auto;
+}
+.u-mb-a {
+  margin-block: auto;
+}

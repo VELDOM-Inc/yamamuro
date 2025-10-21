@@ -1,0 +1,148 @@
+@use "../global" as *;
+
+:where(:root) {
+  /* テキストの折り返し設定 */
+  overflow-wrap: anywhere; /* 収まらない場合に折り返す */
+  word-break: normal; /* 単語の分割はデフォルトに依存 */
+  line-break: strict; /* 禁則処理を厳格に適用 */
+  hyphens: auto; /* ハイフンで単語を分割 */
+
+  /* フォントサイズの調整 */
+  text-size-adjust: 100%; /* フォントサイズをユーザーの設定に合わせる */
+  -webkit-text-size-adjust: 100%; /* フォントサイズをユーザーの設定に合わせる */
+
+  /* スクロールバーとレイアウト */
+  // scrollbar-gutter: stable; /* スクロールバーのスペースを確保 */
+  line-height: 1.5; /* 行の高さを設定 */
+  overflow-x: clip; /* 横スクロールを禁止 */
+
+  /* タップ時のハイライト無効化 */
+  -webkit-tap-highlight-color: transparent;
+
+  /* 基本スタイル */
+  font-family: var(--font-base);
+  color: var(--color-blue);
+  background-color: var(--color-base-background);
+}
+
+html {
+  //~375px
+  @media (max-width: 375px) {
+    font-size: calc(var(--base-font-size) / var(--media-query-sm) * 100vw);
+  }
+
+  @if $rule == "max" {
+    // PCファースト
+    //375px~767px
+    @include mq("md") {
+      font-size: calc(var(--base-font-size) * 1px);
+    }
+
+    // 768px〜inner
+    @include mq("lg") {
+      font-size: calc(var(--base-font-size) / var(--media-query-lg) * 100vw);
+    }
+  } @else {
+    // SPファースト
+    // 768px~inner
+    @include mq("lg") {
+      font-size: calc();
+    }
+
+    // inner以上
+    @include mq("lg") {
+      font-size: calc(var(--base-font-size) * 1px);
+    }
+  }
+
+  //ベースフォントサイズ
+  font-size: unset;
+}
+
+:where(body) {
+  color: var(--color-base);
+  background-color: var(--color-base-background);
+  min-block-size: 100svb; /* bodyの高さを画面高さに合わせる */
+}
+
+main {
+}
+
+/* link */
+/* ============================================ */
+:where(a) {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease-out;
+  cursor: pointer;
+  opacity: unset; /* 透明度をリセット */
+  @include hover() {
+    &:hover {
+    }
+  }
+  @include mq("md") {
+    opacity: unset;
+  }
+}
+//電話リンク
+@media (any-hover: hover) {
+  :where(a[href^="tel:"]) {
+    pointer-events: none;
+  }
+}
+
+/* img */
+/* ============================================ */
+:where(img) {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+/* print */
+/* ============================================ */
+@media print {
+  :where(body) {
+    zoom: 0.68;
+    -webkit-print-color-adjust: exact;
+  }
+  :where(.js-fade-in) {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+/* textarea */
+/* ============================================ */
+:where(textarea) {
+  field-sizing: content; /* コンテンツに基づくサイズ調整 */
+  min-height: 4lh; /* 最小高さを4行分に設定 */
+}
+
+/*
+ * ダイアログスタイル
+ * ============================================
+ */
+:where(dialog) {
+  /* ダイアログのデフォルトスタイルをリセット */
+  width: unset;
+  max-width: unset;
+  height: unset;
+  max-height: unset;
+  padding: unset;
+  color: unset;
+  background-color: unset;
+  border: unset;
+  overflow: unset;
+}
+
+/* ダイアログ表示時のスクロール制御 */
+:root:has(dialog[open]) {
+  overflow: hidden; /* ダイアログが開いている間はスクロールを禁止 */
+}
+
+/* ダイアログ背景のスタイル */
+::backdrop {
+  background-color: unset; /* ダイアログの背景色をリセット */
+}

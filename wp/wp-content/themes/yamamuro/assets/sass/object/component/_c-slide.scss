@@ -1,0 +1,14 @@
+@use "../../global" as *;
+
+.c-slide .splide01 .splide__pagination {
+  @include mq() {
+    bottom: rm(-40);
+  }
+}
+.c-slide .splide01 .splide__pagination__page.is-active {
+  background-color: var(--color-accent);
+  transform: scale(1);
+}
+.c-slide .splide01 .splide__pagination__page {
+  background-color: var(--color-light-green02);
+}

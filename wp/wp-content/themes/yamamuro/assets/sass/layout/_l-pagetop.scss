@@ -1,0 +1,22 @@
+@use "../global" as *;
+
+.l-pagetop {
+  position: fixed;
+  right: rm(40);
+  bottom: rm(24);
+  max-width: rm(33);
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  z-index: 100;
+  &.is-show {
+    opacity: 1;
+    visibility: visible;
+  }
+  @include mq() {
+    display: none;
+  }
+}

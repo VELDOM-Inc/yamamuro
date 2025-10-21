@@ -1,0 +1,132 @@
+@use "./global" as *;
+
+> *:first-child {
+  margin-top: 0;
+}
+> *:last-child {
+  margin-bottom: 0;
+}
+> * {
+  margin-block: rm(30);
+}
+> p {
+  line-height: calc(30.4 / 16);
+  @include mq() {
+    font-size: rm(15);
+    line-height: calc(27 / 15);
+    margin-block: rm(10);
+  }
+}
+> h2 {
+  font-size: rm(32);
+  font-weight: 500;
+  line-height: calc(64 / 32);
+  letter-spacing: calc(1.28 / 32 * 1em);
+  color: var(--color-blue);
+  @include mq() {
+    font-size: rm(22);
+    margin-block: rm(30) rm(20);
+    line-height: calc(26 / 22);
+    letter-spacing: calc(0.9 / 22 * 1em);
+  }
+}
+> h3 {
+  font-size: rm(24);
+  font-weight: 500;
+  line-height: calc(26 / 18);
+  letter-spacing: calc(1.44 / 18 * 1em);
+  padding-bottom: 5px;
+  position: relative;
+  margin-block: rm(45);
+  border-bottom: rm(2) solid var(--color-blue);
+  @include mq() {
+    font-size: rm(20);
+    line-height: calc(28.8 / 16);
+    margin-block: rm(45) rm(20);
+  }
+}
+
+> h4 {
+  font-size: rm(20);
+  font-weight: 500;
+  line-height: calc(28.8 / 20);
+  letter-spacing: calc(1.28 / 20 * 1em);
+  margin-block: rm(30);
+  font-weight: bold;
+  padding-inline-start: 1em;
+  text-indent: -1em;
+  color: var(--color-blue);
+  &::before {
+    content: "■";
+    color: var(--color-blue);
+  }
+  @include mq() {
+    font-size: rm(18);
+    line-height: calc(27 / 18);
+    margin-block: rm(30) rm(20);
+  }
+}
+a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  font-weight: bold;
+  @include hover() {
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+> :is(ul, ol),
+> :is(ul, ol) > li :is(ul, ol),
+> :is(ul, ol) > li :is(ul, ol) > li :is(ul, ol) {
+  line-height: calc(28.8 / 16);
+  margin-inline-start: rm(20);
+  list-style: none;
+  @include mq() {
+    font-size: rm(15);
+    line-height: calc(27 / 15);
+    margin-inline-start: rm(15);
+  }
+}
+> :is(ul, ol) > li,
+> :is(ul, ol) > li :is(ul, ol) > li,
+> :is(ul, ol) > li :is(ul, ol) > li :is(ul, ol) {
+  position: relative;
+}
+> ul > li::before,
+> :is(ul, ol) > li ul > li::before,
+> :is(ul, ol) > li :is(ul, ol) > li ul > li::before {
+  content: "";
+  position: absolute;
+  left: rm(-15);
+  top: rm(15);
+  transform: translateY(-50%);
+  width: rm(7);
+  height: rm(7);
+  background-color: var(--color-blue);
+  border-radius: 50%;
+}
+> ol > li,
+> :is(ul, ol) > li ol > li,
+> :is(ul, ol) > li :is(ul, ol) > li ol > li {
+  list-style-type: decimal;
+}
+
+.has-drop-cap:not(:focus)::first-letter {
+  font-size: 2em;
+  float: left;
+}
+
+.wp-block-verse {
+  font-size: rm(15);
+  line-height: calc(27 / 15);
+  margin-block: rm(10);
+  background-color: var(--color-gray4);
+  padding: rm(20);
+}
+
+.wp-block-table td,
+.wp-block-table th {
+  border: 1px solid var(--color-gray3);
+  padding: rm(10);
+}

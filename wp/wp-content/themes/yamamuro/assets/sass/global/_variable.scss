@@ -1,0 +1,73 @@
+@use "./function" as *;
+
+/********************************
+* インナー
+********************************/
+:root {
+  --inner-width: 1280px;
+  --inner-width-short: 960px;
+  --padding-pc: 3.3333%;
+  --padding-sp: calc(16 / 375 * 100%);
+
+  --media-query-lg: 1000;
+  --media-query-sm: 375;
+}
+
+/********************************
+* フォント
+********************************/
+:root {
+  --font-base: "Noto Sans JP", sans-serif;
+  --font-shippori: "Shippori Antique B1", sans-serif;
+  --font-en: "Roboto Flex", sans-serif;
+}
+
+// フォントサイズ
+$base-font-size: 16;
+
+:root {
+  --base-font-size: 16;
+}
+
+/********************************
+* カラー
+********************************/
+
+:root {
+  --color-base: var(--color-text);
+  --color-base-background: var(--color-white);
+  --color-accent: #45ae45;
+  --color-text: #404040;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-green: #c4e955;
+  --color-light-green: #e0ebbe;
+  --color-light-green02: #c3ec47;
+  --color-light-green-opacity: rgba(196, 233, 85, 0.1);
+  --color-red: #da3333;
+  --color-gray01: #828282;
+  --color-gray02: #d0d0d0;
+  --color-gray03: #efefef;
+  --color-line01: #9d9d9d;
+  --color-line01-opacity: rgba(157, 157, 157, 0.25);
+
+  --color-schedule01: #abdd52;
+  --color-schedule02: #91d14f;
+  --color-schedule03: #78c64b;
+  --color-schedule04: #5eba48;
+
+  --gradient01: linear-gradient(252deg, #45ae45 0%, #abd356 100%);
+}
+
+/********************************
+* サイズ
+********************************/
+:root {
+  --header-pc-height: calc(100 / 16 * 1rem);
+  --header-sp-height: calc(64 / 16 * 1rem);
+}
+
+:root {
+  --transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

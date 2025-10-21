@@ -1,0 +1,231 @@
+@use "../../global" as *;
+
+.c-interview {
+  position: relative;
+  @include mq() {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.c-interview__content {
+  @include mq() {
+    display: contents;
+  }
+}
+.c-interview__head {
+  @include mq() {
+    order: 1;
+  }
+}
+.c-interview__heading {
+  padding-left: rm(80);
+  @include mq() {
+    padding-left: 0;
+  }
+}
+.c-interview__headingEn {
+  color: var(--color-green);
+  font-family: var(--font-en);
+  font-size: rm(64);
+  font-weight: 600;
+  line-height: calc(64 / 64);
+  text-transform: capitalize;
+  opacity: 0.35;
+  @include mq() {
+    font-size: rm(48);
+  }
+}
+.c-interview__headingJp {
+  color: var(--color-accent);
+  font-size: rm(32);
+  font-weight: 700;
+  line-height: calc(32 / 32);
+  letter-spacing: calc(1.6 / 32 * 1em);
+  margin-top: rm(-22);
+  @include mq() {
+    font-size: rm(24);
+  }
+}
+.c-interview__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rm(8);
+  margin-top: rm(20);
+  padding-left: rm(80);
+  @include mq() {
+    padding-left: 0;
+  }
+}
+.c-interview__category {
+  font-size: rm(15);
+  font-weight: 400;
+  line-height: calc(20.25 / 15);
+  letter-spacing: calc(0.75 / 15 * 1em);
+  padding: rm(4) rm(12);
+  border-radius: rm(4);
+  border: rm(1) solid var(--color-line01);
+  width: fit-content;
+  @include mq() {
+    font-size: rm(14);
+  }
+}
+.c-interview__imageBlock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: rm(480);
+  @media screen and (max-width: 1320px) {
+    transform: translateY(-50%);
+    max-width: calc(480 / 1280 * 100vw);
+    top: 50%;
+  }
+  @include mq() {
+    top: unset;
+    right: unset;
+    max-width: 100%;
+    transform: unset;
+    position: unset;
+    order: 2;
+    margin-top: rm(27);
+    position: relative;
+    margin-inline: auto;
+  }
+}
+.c-interview__image {
+  border-radius: rm(8);
+  aspect-ratio: 480 / 640;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  @include mq() {
+    aspect-ratio: 343 / 343;
+  }
+}
+.c-interview__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: rm(8);
+  @include mq() {
+    object-position: top;
+  }
+}
+.c-interview__wrapper {
+  padding: rm(80) rm(164) rm(60) rm(80);
+  border-radius: rm(8);
+  background: rgba(196, 233, 85, 0.1);
+  width: 100%;
+  max-width: rm(880);
+  margin-top: rm(40);
+  @media screen and (max-width: 1320px) {
+    padding: rm(80) rm(164) rm(60) rm(80);
+    padding: min(rm(80), calc(80 / 1280 * 100vw)) min(rm(164), calc(164 / 1280 * 100vw)) min(rm(60), calc(60 / 1280 * 100vw)) min(rm(80), calc(80 / 1280 * 100vw));
+    max-width: calc(800 / 1280 * 100vw);
+  }
+  @include mq() {
+    padding: rm(76) var(--padding-sp) rm(20);
+    order: 3;
+    margin-top: rm(-40);
+    max-width: unset;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+}
+.c-interview__job {
+  color: var(--color-accent);
+  font-size: rm(24);
+  font-weight: 700;
+  line-height: calc(24 / 24);
+  letter-spacing: calc(1.2 / 24 * 1em);
+  @include mq() {
+    font-size: rm(18);
+  }
+}
+.c-interview__texts {
+  margin-top: rm(18);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rm(24);
+  @include mq() {
+    margin-top: rm(12);
+    gap: 0;
+  }
+}
+.c-interview__text {
+  font-size: rm(16);
+  font-weight: 400;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  @include mq() {
+    font-size: rm(15);
+  }
+}
+
+/*=====================
+ c-interview _reverse
+=====================*/
+.c-interview._reverse .c-interview__imageBlock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: rm(480);
+  @media screen and (max-width: 1320px) {
+    max-width: calc(480 / 1280 * 100vw);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  @include mq() {
+    position: unset;
+    order: 2;
+    margin-top: rm(27);
+    position: relative;
+    margin-inline: auto;
+    max-width: unset;
+    transform: unset;
+  }
+}
+.c-interview._reverse .c-interview__content {
+  margin-left: auto;
+  max-width: rm(880);
+  @include mq() {
+    max-width: 100%;
+  }
+}
+
+.c-interview._reverse .c-interview__head {
+  padding-left: rm(80);
+  @media screen and (max-width: 1320px) {
+    margin-left: auto;
+    max-width: calc(800 / 1280 * 100vw);
+    padding-left: calc(72 / 1280 * 100vw);
+  }
+  @include mq() {
+    padding-left: 0;
+    margin-left: unset;
+  }
+}
+.c-interview._reverse .c-interview__wrapper {
+  padding: rm(80) rm(80) rm(60) rm(160);
+  @media screen and (max-width: 1320px) {
+    padding: rm(80) rm(80) rm(60) rm(160);
+    padding: min(rm(80), calc(80 / 1280 * 100vw)) min(rm(80), calc(80 / 1280 * 100vw)) min(rm(60), calc(60 / 1280 * 100vw)) min(rm(160), calc(160 / 1280 * 100vw));
+    max-width: calc(800 / 1280 * 100vw);
+    margin-left: auto;
+  }
+  @include mq() {
+    padding: rm(76) rm(16) rm(20);
+    margin-left: unset;
+    max-width: unset;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+}
+
+.aaa.l-inner {
+  max-width: calc(rm(1280) + var(--padding-pc) * 2);
+  @include mq() {
+    max-width: calc(rm(600) + var(--padding-sp) * 2);
+  }
+}

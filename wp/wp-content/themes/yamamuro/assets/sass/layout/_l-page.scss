@@ -1,0 +1,8 @@
+@use "../global" as *;
+
+.l-page {
+  margin-top: rm(160);
+  @include mq() {
+    margin-top: rm(40);
+  }
+}

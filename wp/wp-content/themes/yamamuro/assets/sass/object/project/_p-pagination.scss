@@ -1,0 +1,112 @@
+@use "../../global" as *;
+
+// .p-pagination UL {
+//   display: flex;
+//   justify-content: center;
+//   gap: rm(16);
+
+.p-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: rm(12);
+}
+.p-pagination a.page-numbers,
+.p-pagination span.page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: rm(40);
+  height: rm(40);
+  font-family: var(--font-en);
+  font-size: rm(32);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 200%;
+  transition: color 0.3s;
+  @include mq() {
+    min-width: rm(32);
+    height: rm(32);
+    font-size: rm(24);
+  }
+}
+.page-numbers.prev,
+.page-numbers.next {
+  border: rm(1) solid var(--color-blue);
+  border-radius: 50%;
+}
+@include hover() {
+  .p-pagination a.page-numbers:hover {
+    color: var(--color-blue);
+  }
+}
+.p-pagination .page-numbers.current {
+  color: var(--color-blue);
+  position: relative;
+}
+.p-pagination .page-numbers.current::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: rm(32);
+  height: rm(3);
+  background-color: var(--color-blue);
+  border-radius: rm(9999);
+}
+.p-pagination .prev.page-numbers,
+.p-pagination .next.page-numbers {
+  position: relative;
+  border-color: var(--color-blue);
+  width: rm(64);
+  height: rm(64);
+  transition: background-color 0.3s;
+  @include mq() {
+    width: rm(48);
+    height: rm(48);
+  }
+}
+.p-pagination .prev.page-numbers {
+  margin-right: rm(26);
+  @include mq() {
+    margin-right: rm(12);
+  }
+}
+.p-pagination .next.page-numbers {
+  margin-left: rm(26);
+  @include mq() {
+    margin-left: rm(12);
+  }
+}
+.p-pagination .prev.page-numbers::before,
+.p-pagination .next.page-numbers::before {
+  position: absolute;
+  content: "";
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+  width: rm(19);
+  height: rm(16);
+  mask-position: center center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  background: var(--color-blue);
+  transition: background-color 0.3s;
+}
+.p-pagination .prev.page-numbers:hover,
+.p-pagination .next.page-numbers:hover {
+  background-color: var(--color-blue);
+}
+.p-pagination .prev.page-numbers:hover::before,
+.p-pagination .next.page-numbers:hover::before {
+  background: var(--color-white);
+}
+.p-pagination .prev.page-numbers::before {
+  right: 0;
+}
+.p-pagination .next.page-numbers::before {
+  transform: translate(-50%, -50%) rotate(0deg);
+}

@@ -1,0 +1,20 @@
+{
+  "assets/js/editor_style.js": {
+    "file": "assets/js/editor_style.js",
+    "name": "editor_style",
+    "src": "assets/js/editor_style.js",
+    "isEntry": true,
+    "css": [
+      "assets/css/editor_style.css"
+    ]
+  },
+  "assets/js/main.js": {
+    "file": "assets/js/main.js",
+    "name": "main",
+    "src": "assets/js/main.js",
+    "isEntry": true,
+    "css": [
+      "assets/css/main.css"
+    ]
+  }
+}

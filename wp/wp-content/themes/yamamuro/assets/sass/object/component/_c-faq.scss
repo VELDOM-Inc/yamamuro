@@ -1,0 +1,60 @@
+@use "../../global" as *;
+
+.c-faq__question,
+.c-faq__answer {
+  padding-left: rm(96);
+  @include mq() {
+    padding-left: rm(68);
+  }
+}
+.c-faq__question {
+  font-size: rm(24);
+  font-weight: 700;
+  line-height: calc(48 / 24);
+  letter-spacing: calc(1.2 / 24 * 1em);
+  position: relative;
+  padding-top: rm(44);
+  @include mq() {
+    font-size: rm(18);
+    padding-top: rm(32);
+  }
+}
+.c-faq__question::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: url($baseDir + "/images/common/question-icon@2x.png") center/contain no-repeat;
+  width: rm(80);
+  height: rm(80);
+  @include mq() {
+    width: rm(56);
+    height: rm(56);
+  }
+}
+.c-faq__answer {
+  font-size: rm(16);
+  font-weight: 400;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  margin-top: rm(24);
+  position: relative;
+  @include mq() {
+    font-size: rm(15);
+    margin-top: rm(12);
+  }
+}
+.c-faq__answer::before {
+  content: "";
+  position: absolute;
+  top: rm(-6);
+  left: rm(32);
+  background: url($baseDir + "/images/common/answer-icon@2x.png") center/contain no-repeat;
+  width: rm(48);
+  height: rm(48);
+  @include mq() {
+    width: rm(40);
+    height: rm(40);
+    left: rm(14);
+  }
+}

@@ -1,0 +1,63 @@
+@use "../../global" as *;
+
+//768px以上非表示
+.u-hidden-pc {
+  display: none;
+  @include mq("md") {
+    display: block;
+  }
+}
+
+//モバイル非表示
+.u-hidden-sp {
+  display: block;
+  @include mq("md") {
+    display: none;
+  }
+}
+
+//1000px以上非表示
+.u-visible-lg {
+  display: none;
+  @include mq("lg") {
+    display: block;
+  }
+}
+
+//モバイル非表示
+.u-hidden-lg {
+  display: block;
+  @include mq("lg") {
+    display: none;
+  }
+}
+
+//1280px以上非表示
+.u-visible-inner {
+  display: none;
+  @include mq("inner") {
+    display: block;
+  }
+}
+
+//モバイル非表示
+.u-hidden-inner {
+  display: block;
+  @include mq("inner") {
+    display: none;
+  }
+}
+
+// 隠しテキスト
+.u-visually-hidden {
+  position: absolute !important;
+  white-space: nowrap !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  padding: 0 !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  margin: -1px !important;
+}

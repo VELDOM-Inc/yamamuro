@@ -1,0 +1,18 @@
+@use "../../global" as *;
+
+.p-faq__inner.l-inner {
+  max-width: var(--inner-width-short);
+}
+.p-faq__item {
+  padding-block: rm(64);
+  border-bottom: rm(1) solid var(--color-accent);
+  @include mq(xl) {
+    padding-block: rm(40);
+  }
+  @include mq() {
+    padding-block: rm(32);
+  }
+}
+.p-faq__item:first-child {
+  padding-top: 0;
+}

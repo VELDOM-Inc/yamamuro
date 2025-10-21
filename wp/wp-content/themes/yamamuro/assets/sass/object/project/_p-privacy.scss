@@ -1,0 +1,41 @@
+@use "../../global" as *;
+
+/*=====================
+ p-privacy
+=====================*/
+.p-privacy__text {
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  margin-top: rm(12);
+  @include mq() {
+    margin-top: rm(8);
+  }
+}
+.p-privacy__text._large {
+  font-weight: bold;
+  font-size: rm(18);
+  @include mq() {
+    font-size: rm(16);
+  }
+}
+.p-privacy__heading {
+  color: var(--color-accent);
+  font-size: rm(24);
+  font-weight: 700;
+  line-height: calc(48 / 24);
+  letter-spacing: calc(1.2 / 24 * 1em);
+  margin-top: rm(40);
+  @include mq() {
+    font-size: rm(20);
+    margin-top: rm(24);
+  }
+}
+.p-privacy__headingSub {
+  font-weight: 700;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  margin-top: rm(24);
+  @include mq() {
+    margin-top: rm(16);
+  }
+}

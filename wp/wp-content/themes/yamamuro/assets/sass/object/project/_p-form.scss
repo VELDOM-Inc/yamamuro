@@ -1,0 +1,328 @@
+@use "../../global" as *;
+
+.p-form .p-country-name {
+  display: none;
+}
+
+// レイアウト
+.p-form__group {
+  display: grid;
+  place-items: start;
+  gap: rm(16);
+  @include mq() {
+    gap: rm(12);
+  }
+}
+.p-form__group:not(:first-child) {
+  margin-top: rm(42);
+  @include mq() {
+    margin-top: rm(32);
+  }
+}
+
+.p-form__labelWrapper {
+  display: flex;
+  align-items: center;
+}
+.p-form__label {
+  color: var(--color-blue);
+  font-size: rm(18);
+  font-weight: 700;
+  letter-spacing: calc(0.9 / 18 * 1em);
+  line-height: calc(24.3 / 18);
+  @include mq() {
+    font-size: rm(16);
+  }
+}
+.p-form__sublabel {
+  font-size: rm(22);
+  @include mq() {
+    font-size: rm(18);
+  }
+}
+.p-form__required {
+  color: var(--color-red);
+  font-size: rm(10);
+  font-weight: 700;
+  line-height: 135%;
+  letter-spacing: calc(0.9 / 18 * 1em);
+}
+.wpcf7-list-item {
+  margin-left: 0;
+}
+
+.p-form__input,
+.p-form__textarea {
+  padding: rm(11) rm(16);
+  border-radius: rm(4);
+  width: 100%;
+  color: var(--color-base);
+  background-color: var(--color-gray03);
+  line-height: calc(30.4 / 16);
+  font-weight: 500;
+  @include mq() {
+    padding: rm(8) rm(12);
+  }
+}
+.p-form__input._width292 {
+  max-width: rm(292);
+  @include mq() {
+    max-width: 100%;
+  }
+}
+.p-form__input._width480 {
+  max-width: rm(480);
+  @include mq() {
+    max-width: 100%;
+  }
+}
+.p-form__input::placeholder,
+.p-form__textarea::placeholder {
+  color: var(--color-line01);
+}
+.p-form__textarea {
+  width: 100%;
+  field-sizing: content;
+  min-height: 7lh;
+}
+
+.p-form__name-group {
+  display: grid;
+  grid-template-columns: auto auto;
+  width: fit-content;
+  gap: rm(60);
+  @include mq() {
+    grid-template-columns: 1fr;
+    gap: rm(12);
+  }
+}
+.p-form__name-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  width: fit-content;
+  gap: rm(30);
+  align-items: center;
+  @include mq() {
+    width: 100%;
+  }
+}
+
+.p-form__address-group {
+  width: 100%;
+  display: grid;
+  gap: rm(20);
+  @include mq() {
+    gap: rm(12);
+  }
+}
+.p-form__address {
+  display: grid;
+  gap: rm(12);
+}
+.p-form__postal-code {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: rm(12);
+  @include mq() {
+    gap: rm(12);
+  }
+  .p-form__note {
+    grid-column: 1 / -1;
+  }
+}
+.p-form__content {
+  line-height: 1.5;
+}
+.p-form .wpcf7-form-control-wrap {
+  width: 100%;
+}
+.p-form__privacy {
+  display: grid;
+}
+.p-form__privacy-text {
+  font-size: rm(16);
+  line-height: calc(30.4 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  color: #404040;
+  margin-bottom: rm(10);
+  @include mq() {
+    font-size: rm(14);
+    line-height: calc(24.3 / 14);
+  }
+}
+.p-form__privacy-link {
+  color: var(--color-accent);
+  font-weight: 400;
+  line-height: 190%;
+  letter-spacing: calc(0.8 / 16 * 1em);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  font-weight: 700;
+  gap: rm(2);
+}
+.p-form__checkbox label {
+  display: flex;
+  align-items: baseline;
+  gap: rm(4);
+}
+.p-form__checkbox {
+  cursor: pointer;
+  color: var(--color-base);
+  font-weight: 700;
+  line-height: calc(30.4 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  display: flex;
+  align-items: center;
+  gap: rm(40);
+  @include mq() {
+    gap: rm(8);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.p-form__checkbox input[type="checkbox"] {
+  width: rm(20);
+  height: rm(20);
+  position: relative;
+  background-color: white;
+  border: 1px solid var(--color-line01);
+  border-radius: rm(2);
+  flex-shrink: 0;
+  top: rm(4);
+}
+.p-form__checkbox input[type="checkbox"]:checked {
+  background-color: var(--color-accent);
+}
+.p-form__checkbox input[type="checkbox"]:after {
+  content: "";
+  width: rm(7);
+  height: rm(12);
+  border-bottom: rm(2) solid white;
+  border-right: rm(2) solid white;
+  transform: rotate(45deg);
+  position: absolute;
+  top: rm(1);
+  left: rm(6);
+  opacity: 0;
+  @include mq() {
+    width: rm(6);
+    height: rm(10);
+    top: rm(3);
+    left: rm(6);
+  }
+}
+.p-form__checkbox input[type="checkbox"]:checked::after {
+  opacity: 1;
+}
+.p-form__note {
+  font-size: rm(15);
+  line-height: calc(24 / 15);
+  letter-spacing: calc(0.75 / 15 * 1em);
+  @include mq() {
+    font-size: rm(13);
+  }
+}
+
+/* エラーメッセージを非表示にするクラス */
+.wpcf7-form.hide_error_message .wpcf7-not-valid-tip {
+  display: none;
+}
+
+.wpcf7-not-valid-tip {
+  margin-top: rm(8);
+}
+
+/* 確認画面と完了画面を非表示 */
+.p-form-confirm,
+.p-form-thanks {
+  display: none;
+}
+
+/* 入力フォームが非表示の場合のスタイル */
+.p-form.is-hidden {
+  visibility: hidden;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* デフォルトのサンクスメッセージを非表示 */
+.wpcf7-response-output {
+  display: none;
+}
+
+.p-form__submit {
+  display: flex;
+  justify-content: center;
+  margin-top: rm(64);
+  @include mq() {
+    margin-top: rm(40);
+  }
+}
+.p-form__submit .wpcf7-spinner {
+  display: none;
+}
+.p-form__submit .c-button03 {
+  margin-inline: auto;
+  margin-top: rm(40);
+  max-width: rm(400);
+  @include mq() {
+    margin-top: rm(24);
+    max-width: rm(320);
+  }
+}
+
+/* 確認ボタン・戻るボタンのスタイル */
+.p-form__back-button {
+  background: transparent;
+}
+
+/* 確認画面のボタン配置 */
+.p-form__submit--confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rm(40);
+  @include mq() {
+    gap: rm(24);
+  }
+  .c-button03 {
+    max-width: rm(400);
+    width: 100%;
+  }
+
+}
+
+.p-form-thanks__title {
+  font-size: rm(32);
+  font-weight: 700;
+  line-height: 190%;
+  letter-spacing: calc(1.6 / 32 * 1em);
+  text-align: center;
+  margin-top: rm(48);
+  color: var(--color-accent);
+  @include mq() {
+    margin-top: rm(32);
+    font-size: rm(24);
+  }
+}
+.p-form-thanks__text {
+  text-align: center;
+  line-height: calc(30.4 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  margin-top: rm(24);
+  @include mq() {
+    margin-top: rm(16);
+  }
+}
+.p-form-thanks__link {
+  margin-top: rm(72);
+  margin-inline: auto;
+  max-width: rm(320);
+  @include mq() {
+    margin-top: rm(48);
+  }
+}

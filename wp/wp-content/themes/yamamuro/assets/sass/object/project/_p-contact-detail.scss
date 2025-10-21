@@ -1,0 +1,185 @@
+@use "../../global" as *;
+
+.p-contact-detail__box {
+  border: rm(2) solid var(--color-green);
+  border-radius: rm(8);
+  padding: rm(56) rm(40);
+  @include mq() {
+    padding: rm(24) rm(16);
+  }
+}
+.p-contact-detail__boxContent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: rm(16);
+  align-items: center;
+  margin-inline: auto;
+  width: fit-content;
+  margin-top: rm(40);
+  @include mq() {
+    grid-template-columns: 1fr;
+    text-align: center;
+    margin-top: rm(24);
+  }
+}
+.p-contact-detail__tel {
+  font-family: var(--font-en);
+  color: var(--color-accent);
+  font-size: rm(56);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: calc(2.8 / 56 * 1em);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: rm(18);
+  @include mq() {
+    font-size: rm(32);
+    gap: rm(4);
+  }
+}
+.p-contact-detail__tel::before {
+  content: "";
+  height: rm(40);
+  width: rm(40);
+  background-image: url($baseDir + "/images/common/icon-tel.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  @include mq() {
+    height: rm(24);
+    width: rm(24);
+  }
+}
+.p-contact-detail__boxText {
+  font-size: rm(15);
+  @include mq() {
+    font-size: rm(13);
+  }
+}
+
+.p-contact-detail__section {
+  margin-top: rm(160);
+  @include mq() {
+    margin-top: rm(80);
+  }
+}
+.p-contact-detail__catch {
+  color: var(--color-accent);
+  font-size: rm(20);
+  font-weight: 700;
+  line-height: calc(36 / 20);
+  letter-spacing: calc(1 / 20 * 1em);
+  margin-top: rm(40);
+  text-align: center;
+  @include mq() {
+    margin-top: rm(24);
+    font-size: rm(18);
+  }
+}
+.p-contact-detail__texts {
+  margin-top: rm(32);
+  @include mq() {
+    margin-top: rm(24);
+  }
+}
+.p-contact-detail__text {
+  font-size: rm(14);
+  line-height: calc(28 / 14);
+  letter-spacing: calc(0.7 / 14 * 1em);
+}
+.p-contact-detail__text._large {
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(36 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  @include mq() {
+    font-size: rm(16);
+  }
+}
+.p-contact-detail__text + .p-contact-detail__text {
+  margin-top: rm(16);
+  @include mq() {
+    margin-top: rm(12);
+  }
+}
+.p-contact-detail__step {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: rm(62);
+  position: relative;
+  width: fit-content;
+  z-index: 1;
+  margin-top: rm(80);
+  margin-inline: auto;
+  @include mq() {
+    margin-top: rm(32);
+    gap: rm(44);
+  }
+}
+.p-contact-detail__stepItem {
+  font-weight: 700;
+  line-height: calc(30.4 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  background-color: var(--color-gray02);
+  border-radius: 100vmax;
+  height: rm(32);
+  width: rm(120);
+  display: grid;
+  place-content: center;
+  z-index: 1;
+  position: relative;
+  color: white;
+  @include mq() {
+    width: rm(70);
+    height: rm(28);
+    font-size: rm(14);
+  }
+}
+.p-contact-detail__stepItem:not(:last-child)::after {
+  content: "";
+  width: rm(32);
+  height: rm(16);
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background-color: var(--color-green);
+  position: absolute;
+  inset: 50% 0 auto auto;
+  translate: calc(100% + rm(14)) -50%;
+  @include mq() {
+    width: rm(24);
+    height: rm(12);
+    translate: calc(100% + rm(8)) -50%;
+  }
+}
+.p-contact-detail__stepItem.is-active {
+  background-color: var(--color-accent);
+}
+.p-contact-detail__form {
+  margin-top: rm(80);
+  @include mq() {
+    margin-top: rm(40);
+  }
+}
+
+.is-confirm,
+.is-complete {
+  .p-contact-detail__section {
+    padding: 0;
+    background-color: transparent;
+    > .c-heading,
+    .p-contact-detail__catch,
+    .p-contact-detail__texts {
+      display: none;
+    }
+  }
+  .p-contact-detail__box,
+  .c-heading02 {
+    display: none;
+  }
+}
+
+.is-complete .p-contact-detail__step {
+  margin-inline: auto;
+}

@@ -1,0 +1,23 @@
+@use "../../global" as *;
+
+.u-block {
+  display: block;
+}
+.u-block-lg {
+  display: block;
+  @include mq(lg) {
+    display: inline;
+  }
+}
+.u-lg-block {
+  display: inline;
+  @include mq(lg) {
+    display: block;
+  }
+}
+.u-md-block {
+  display: inline;
+  @include mq(md) {
+    display: block;
+  }
+}

@@ -1,0 +1,30 @@
+@use "../../global" as *;
+
+.u-text {
+  line-height: calc(28.8 / 16);
+  @include mq(lg) {
+    font-size: rm(15);
+    line-height: calc(27 / 15);
+  }
+}
+
+.u-text-center {
+  text-align: center;
+}
+.u-text-left {
+  text-align: left;
+}
+.u-text-right {
+  text-align: right;
+}
+.u-text-justify {
+  text-align: justify;
+}
+
+.u-text-bold {
+  font-weight: 700;
+}
+
+._en {
+  font-family: var(--font-libre-baskerville);
+}

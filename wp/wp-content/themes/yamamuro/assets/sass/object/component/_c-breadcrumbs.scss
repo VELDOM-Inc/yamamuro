@@ -1,0 +1,48 @@
+@use "../../global" as *;
+
+
+.c-breadcrumb #breadcrumbs > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 rm(56);
+  font-size: rm(15);
+  font-weight: 400;
+  line-height: calc(30 / 15);
+  letter-spacing: calc(0.75 / 15 * 1em);
+}
+.c-breadcrumb #breadcrumbs > span > span {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: rm(24);
+}
+.c-breadcrumb #breadcrumbs > span > span::after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  right: rm(-48);
+  transform: translateY(-50%);
+  width: rm(40);
+  height: rm(1);
+  background: var(--color-gray01);
+}
+.c-breadcrumb #breadcrumbs > span > span:last-child::after {
+  content: none;
+}
+.c-breadcrumb #breadcrumbs a {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: rm(3);
+  transition: opacity 0.3s ease;
+}
+.c-breadcrumb #breadcrumbs span:not(:first-child) a::before {
+  display: none;
+}
+.c-breadcrumb #breadcrumbs span:not(:has(a)) {
+  text-decoration: none;
+}
+@include hover() {
+  .c-breadcrumb #breadcrumbs a:hover {
+    opacity: 0.5;
+  }
+}

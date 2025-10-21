@@ -1,0 +1,32 @@
+@use "../global" as *;
+
+.l-about-card {
+  margin-top: rm(145);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-about-overview {
+  margin-top: rm(145);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-about-access {
+  margin-top: rm(172);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-about-group {
+  margin-top: rm(176);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+.l-about-history {
+  margin-top: rm(172);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}

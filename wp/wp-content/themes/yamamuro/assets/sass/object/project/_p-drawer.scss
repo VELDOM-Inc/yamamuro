@@ -1,0 +1,403 @@
+@use "../../global" as *;
+
+/* モーダルのdialog要素 */
+.p-drawer__dialog {
+  display: grid;
+  position: fixed;
+  inset: var(--header-pc-height) 0 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    background-color 0.3s ease,
+    translate 0.3s ease;
+  background-color: white;
+  @include mq() {
+    inset: var(--header-sp-height) 0 0 0;
+  }
+}
+
+/* モーダルが開いた状態 */
+.p-drawer__dialog.is-open {
+  animation: modalOpen 0.3s ease forwards;
+  translate: 0 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* モーダルを閉じるアニメーション */
+.p-drawer__dialog.is-close {
+  animation: modalClose 0.3s ease forwards;
+}
+
+.p-drawer__dialog::backdrop {
+  opacity: 0;
+}
+
+/* 閉じるボタン */
+.p-drawer__button {
+  position: absolute;
+  inset: 50% rm(120) auto auto;
+  translate: 0 -50%;
+  transition: background-color 0.3s linear;
+  cursor: pointer;
+  z-index: 150;
+  grid-template-columns: auto auto;
+  place-content: center;
+  gap: rm(24);
+  width: rm(132);
+  height: rm(56);
+  border-radius: 100vmax;
+  border: 1px solid var(--color-green);
+  transition:
+    opacity 0.3s ease,
+    inset 0.3s ease;
+  display: none;
+  @include mq(inner) {
+    display: grid;
+  }
+  @include mq() {
+    width: rm(48);
+    height: rm(48);
+    gap: 0;
+    inset: 50% rm(16) auto auto;
+  }
+}
+.p-header.is-below-mv .p-drawer__button {
+  display: grid;
+}
+.home .p-drawer__button {
+  inset: 50% rm(150) auto auto;
+  @include mq() {
+    inset: 50% rm(16) auto auto;
+  }
+}
+.p-header:has(.p-header__contact .c-button02:hover) .p-drawer__button {
+  inset: 50% rm(270) auto auto;
+}
+.home .p-header:has(.p-header__contact .c-button02:hover) .p-drawer__button {
+  inset: 50% rm(300) auto auto;
+}
+.p-drawer:has(.p-drawer__dialog.is-open) .p-drawer__button {
+  border-color: transparent;
+}
+.p-drawer__button::before {
+  color: var(--color-accent);
+  font-family: var(--font-en);
+  font-weight: 600;
+}
+.p-drawer__button::before {
+  content: "Menu";
+  @include mq() {
+    display: none;
+  }
+}
+.p-drawer:has(.p-drawer__dialog.is-open) .p-drawer__button::before {
+  content: "Close";
+}
+
+/* 閉じるボタンの「×」アイコン */
+.p-drawer__line {
+  inset: 0;
+  margin: auto;
+  position: relative;
+}
+.p-drawer__line,
+.p-drawer__line:after,
+.p-drawer__line:before {
+  display: block;
+  height: rm(2);
+  width: rm(24);
+  // position: absolute;
+  background-color: var(--color-accent);
+  border-radius: 100vmax;
+  content: "";
+  transition:
+    transform 0.5s ease,
+    background-color 0.5s ease,
+    opacity 0.5s ease,
+    top 0.5s ease,
+    bottom 0.5s ease;
+}
+.p-drawer__line:before {
+  top: rm(-8);
+  position: absolute;
+}
+.p-drawer__line:after {
+  bottom: rm(-8);
+  position: absolute;
+}
+.p-drawer__button[aria-expanded="true"] .p-drawer__line,
+.p-drawer__dialog.is-open .p-drawer__line {
+  background-color: transparent;
+}
+.p-drawer__button[aria-expanded="true"] .p-drawer__line:before,
+.p-drawer__dialog.is-open .p-drawer__line:before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.p-drawer__button[aria-expanded="true"] .p-drawer__line:after,
+.p-drawer__dialog.is-open .p-drawer__line:after {
+  bottom: 0;
+  transform: rotate(-45deg);
+}
+
+/* 開閉アニメーション */
+@keyframes modalOpen {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes modalClose {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 画面には表示されないけどスクリーンリーダーには読み上げられる要素 */
+.u-visually-hidden {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+}
+
+/* モーダル内部のコンテナ */
+.p-drawer__container {
+  height: calc(100dvh - var(--header-pc-height));
+  width: 100dvw;
+  overflow: auto;
+  transition:
+    translate 0.3s ease,
+    opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-block: 0 var(--header-pc-height);
+  @include mq() {
+    padding-block: 0 var(--header-sp-height);
+  }
+}
+.p-drawer__inner {
+  height: fit-content;
+  @include mq(lg) {
+    height: 100%;
+  }
+}
+.p-drawer__nav {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: min(calc(110 / 1920 * 100vw), rm(110));
+  @include mq(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+.p-drawer__list {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  grid-template-areas:
+    "top about product faq"
+    "top about service news"
+    "top about service recruit"
+    "top about works recruit";
+  gap: rm(64);
+  gap: rm(32);
+  @include mq(lg) {
+    grid-template-areas:
+      "top"
+      "about"
+      "product"
+      "service"
+      "works"
+      "faq"
+      "news"
+      "recruit";
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.p-drawer__item {
+  @include mq(lg) {
+    border-bottom: 1px solid var(--color-line01);
+  }
+}
+.p-drawer__item.is-open {
+  padding-bottom: rm(20);
+}
+.p-drawer__item:first-child {
+  grid-area: top;
+}
+.p-drawer__item:nth-child(2) {
+  grid-area: about;
+}
+.p-drawer__item:nth-child(3) {
+  grid-area: product;
+}
+.p-drawer__item:nth-child(4) {
+  grid-area: service;
+}
+.p-drawer__item:nth-child(5) {
+  grid-area: works;
+}
+.p-drawer__item:nth-child(6) {
+  grid-area: faq;
+}
+.p-drawer__item:nth-child(7) {
+  grid-area: news;
+}
+.p-drawer__item:nth-child(8) {
+  grid-area: recruit;
+}
+.p-drawer__link {
+  @include mq(lg) {
+    display: flex;
+    align-items: baseline;
+    gap: rm(12);
+    padding-block: rm(16);
+  }
+}
+.p-drawer__linkEn {
+  background-clip: text;
+  background: var(--gradient01);
+  color: transparent;
+  font-family: var(--font-en);
+  font-size: rm(48);
+  font-weight: 600;
+  line-height: 1;
+  transition: color 0.3s ease;
+  @include mq(inner) {
+     font-size: rm(40);
+  }
+  @include mq(lg) {
+    font-size: rm(28);
+    line-height: 1;
+  }
+}
+.p-drawer__link:hover .p-drawer__linkEn {
+  color: var(--color-green);
+}
+.p-drawer__linkJp {
+  color: var(--color-accent);
+  font-family: var(--font-jp);
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: calc(0.9 / 18 * 1em);
+  margin-top: rm(10);
+  display: block;
+  @include mq(lg) {
+    margin-top: 0;
+    font-size: rm(15);
+  }
+}
+.p-drawer__subList {
+  display: grid;
+  gap: rm(24);
+  margin-top: rm(32);
+  padding-left: rm(16);
+
+  @include mq(lg) {
+    overflow: hidden;
+    transition: height 0.3s ease;
+    margin-top: 0;
+    padding-left: rm(12);
+    grid-template-columns: repeat(2, auto);
+    gap: rm(15);
+  }
+}
+.p-drawer__subLink {
+  font-size: rm(18);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: calc(0.9 / 18 * 1em);
+  transition: color 0.3s ease;
+  @include mq(lg) {
+    font-size: rm(15);
+  }
+}
+@include hover() {
+  .p-drawer__subLink:hover {
+    color: var(--color-accent);
+  }
+}
+
+.p-drawer__contactItem {
+  display: none;
+}
+.p-drawer__dialog.is-open .p-drawer__contactItem {
+  display: block;
+}
+.p-drawer__contactItem:last-child {
+  margin-top: rm(54);
+  @include mq() {
+    margin-top: rm(24);
+  }
+}
+.p-drawer__contactPrivacy {
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: calc(0.9 / 18 * 1em);
+  transition: color 0.3s ease;
+}
+@include hover() {
+  .p-drawer__contactPrivacy:hover {
+    color: var(--color-accent);
+  }
+}
+
+.p-drawer__linkPlus {
+  position: relative;
+  width: rm(24);
+  height: rm(24);
+  margin-left: auto;
+  cursor: pointer;
+  display: none;
+  align-self: center;
+  @include mq(lg) {
+    display: block;
+  }
+}
+.p-drawer__linkPlus::before,
+.p-drawer__linkPlus::after {
+  content: "";
+  position: absolute;
+  background-color: var(--color-accent);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.p-drawer__linkPlus::before {
+  top: 50%;
+  left: 50%;
+  width: rm(16);
+  height: rm(2);
+  transform: translate(-50%, -50%);
+}
+.p-drawer__linkPlus::after {
+  top: 50%;
+  left: 50%;
+  width: rm(2);
+  height: rm(16);
+  transform: translate(-50%, -50%);
+}
+.p-drawer__item.is-open .p-drawer__linkPlus::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(90deg);
+}

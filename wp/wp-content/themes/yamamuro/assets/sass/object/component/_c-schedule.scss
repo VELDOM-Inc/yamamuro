@@ -1,0 +1,108 @@
+@use "../../global" as *;
+
+.c-schedule {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: rm(64);
+  width: fit-content;
+  gap: min(rm(64), calc(64 / 1920 * 100vw));
+  @include mq() {
+    grid-template-columns: repeat(1, 1fr);
+    width: 100%;
+    gap: rm(40);
+  }
+}
+.c-schedule__item {
+  width: fit-content;
+  position: relative;
+  @include mq() {
+    display: grid;
+    grid-template-columns: rm(96) 1fr;
+    align-items: center;
+    gap: rm(16);
+  }
+}
+.c-schedule__time {
+  color: var(--color-white);
+  text-align: center;
+  font-family: var(--font-en);
+  font-size: clamp(2rem, 1rem + 1.25vi, 2.5rem);
+  font-weight: 600;
+  line-height: calc(40 / 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: rm(16);
+  border-radius: rm(9999);
+  background: var(--color-accent);
+  width: min(rm(160), calc(160 / 1920 * 100vw));
+  height: min(rm(160), calc(160 / 1920 * 100vw));
+  position: relative;
+  @include mq(inner) {
+    width: rm(106);
+    height: rm(106);
+  }
+  @include mq() {
+    width: rm(96);
+    height: rm(96);
+    font-size: rm(24);
+  }
+}
+.c-schedule__time::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: rm(4);
+  width: min(rm(48), calc(48 / 1920 * 100vw));
+  right: max(rm(-56), calc(-56 / 1920 * 100vw));
+  transform: translateY(-50%);
+  background: var(--color-light-green);
+  border-radius: rm(9999);
+  @include mq(inner) {
+    width: rm(32);
+    height: rm(4);
+    right: rm(-37);
+  }
+  @include mq() {
+    width: rm(2);
+    height: rm(24);
+    right: 50%;
+    top: unset;
+    bottom: rm(-32);
+    transform: translateX(50%);
+  }
+}
+.c-schedule__item:last-child .c-schedule__time::before {
+  display: none;
+}
+.c-schedule__text {
+  text-align: center;
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(24.3 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  margin-top: rm(18);
+  @include mq() {
+    margin-top: 0;
+    text-align: left;
+    font-size: rm(16);
+  }
+}
+.c-schedule__time._01 {
+  background: var(--color-green);
+}
+.c-schedule__time._02 {
+  background: var(--color-schedule01);
+}
+.c-schedule__time._03 {
+  background: var(--color-schedule02);
+}
+.c-schedule__time._04 {
+  background: var(--color-schedule03);
+}
+.c-schedule__time._05 {
+  background: var(--color-schedule04);
+}
+.c-schedule__time._06 {
+  background: var(--color-accent);
+}

@@ -1,0 +1,207 @@
+@use "../../global" as *;
+
+.c-button {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: rm(400);
+  padding: rm(14) rm(24);
+  color: var(--color-white);
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(36 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  border-radius: rm(4);
+  overflow: hidden;
+  z-index: 0;
+  background: var(--gradient01);
+  transition: background 0.3s ease;
+}
+.c-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(252deg, #c4e955 0%, #c4e955 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+.c-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(22);
+  transform: translateY(-50%);
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background: var(--color-white);
+  width: rm(32);
+  height: rm(16);
+  z-index: 1;
+}
+@include hover() {
+  .c-button:hover::before {
+    opacity: 1;
+  }
+}
+
+/*=====================
+ .c-button02
+=====================*/
+.c-button02 {
+  color: var(--color-accent);
+  border-radius: 100vmax;
+  background: var(--color-green);
+  padding: rm(10) rm(11);
+  display: inline-block;
+  border: rm(2) solid var(--color-green);
+  transition:
+    border 0.3s ease,
+    background-color 0.3s ease,
+    gap 0.3s ease,
+    padding 0.3s ease;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-items: center;
+  width: fit-content;
+  height: rm(56);
+}
+.c-button02__text {
+  opacity: 0;
+  visibility: hidden;
+  font-weight: 700;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  font-size: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    font-size 0.3s ease;
+}
+@include hover() {
+  .c-button02:not(._open):hover {
+    gap: rm(10);
+    padding: rm(10) rm(30);
+  }
+  .c-button02:hover {
+    background-color: white;
+  }
+  .c-button02:not(._open):hover .c-button02__text {
+    opacity: 1;
+    visibility: visible;
+    font-size: rm(16);
+  }
+}
+.c-button02::before {
+  content: "";
+  mask-image: url($baseDir + "/images/common/icon-mail.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background: var(--color-accent);
+  width: rm(30);
+  height: rm(24);
+  z-index: 1;
+  display: block;
+}
+
+.c-button02._open {
+  padding: rm(10) rm(30);
+  gap: rm(10);
+}
+.c-button02._open .c-button02__text {
+  font-size: rm(16);
+  opacity: 1;
+  visibility: visible;
+}
+
+/*=====================
+ .c-button03
+=====================*/
+.c-button03 {
+  display: inline-block;
+  width: 100%;
+  font-size: rm(24);
+  font-weight: 700;
+  line-height: calc(48 / 24);
+  letter-spacing: calc(1.2 / 24 * 1em);
+  background: var(--color-white);
+  border: rm(2) solid var(--color-green);
+  border-radius: rm(9999);
+  transition: background 0.3s ease;
+  position: relative;
+  @include mq() {
+    font-size: rm(18);
+
+  }
+}
+.c-button03:has([disabled]) {
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.c-button03::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(48);
+  transform: translateY(-50%);
+  width: rm(32);
+  height: rm(32);
+  background-color: var(--color-green);
+  border-radius: 100vmax;
+  transition: all 0.3s ease;
+  @include mq() {
+    right: rm(22);
+  }
+}
+.c-button03::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(59);
+  transform: translateY(-50%);
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  mask-position: center center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background: var(--color-accent);
+  width: rm(32);
+  height: rm(16);
+  transition: all 0.3s ease;
+  @include mq() {
+    right: rm(34);
+  }
+}
+.c-button03__text {
+  padding: rm(10) rm(24) rm(10) rm(48);
+  border-radius: 100vmax;
+  width: 100%;
+  z-index: 1;
+  position: relative;
+  display: block;
+  @include mq() {
+    // padding: rm(4) rm(24) rm(4) rm(30);
+  }
+}
+.c-button03:has([disabled]) .c-button03__text {
+  cursor: not-allowed;
+}
+@include hover() {
+  .c-button03:not(:has([disabled])):hover {
+    background: var(--color-green);
+    color: var(--color-white);
+  }
+  .c-button03:not(:has([disabled])):hover {
+    color: var(--color-accent);
+  }
+  .c-button03:not(:has([disabled])):hover::before {
+    transform: translateY(-50%) translateX(rm(16));
+    background-color: var(--color-white);
+  }
+  .c-button03:not(:has([disabled])):hover::after {
+    transform: translateY(-50%) translateX(rm(16));
+  }
+}

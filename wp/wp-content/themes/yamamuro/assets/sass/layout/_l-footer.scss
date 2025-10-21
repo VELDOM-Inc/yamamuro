@@ -1,0 +1,8 @@
+@use "../global" as *;
+
+.l-footer {
+  padding-left: min(var(--padding-pc-left), var(--padding-pc-left-calc));
+  @include mq() {
+    padding-left: 0;
+  }
+}

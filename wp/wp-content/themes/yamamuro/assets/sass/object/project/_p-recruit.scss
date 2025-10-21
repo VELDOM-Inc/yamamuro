@@ -1,0 +1,213 @@
+@use "../../global" as *;
+
+/*=====================
+ p-recruit-message
+=====================*/
+.p-recruit-message__inner.l-inner {
+  max-width: calc(rm(1640) + var(--padding-pc) * 2);
+  @include mq() {
+    max-width: rm(600);
+  }
+}
+.p-recruit-message__contents {
+  display: grid;
+  grid-template-columns: rm(360) 1fr rm(480);
+  grid-template-columns: min(rm(360), calc(360 / 1920 * 100vw)) 1fr min(rm(480), calc(480 / 1920 * 100vw));
+  gap: min(rm(80), calc(80 / 1920 * 100vw));
+  @include mq(xl) {
+    gap: min(rm(40), calc(40 / 1440 * 100vw));
+  }
+  @include mq(inner) {
+    gap: min(rm(20), calc(20 / 1440 * 100vw));
+  }
+  @include mq(lg) {
+    gap: min(rm(4), calc(4 / 1440 * 100vw));
+  }
+  @include mq() {
+    gap: rm(40);
+    grid-template-columns: 1fr;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+}
+.p-recruit-message__image {
+  border-radius: rm(8);
+  margin-top: min(rm(120), calc(120 / 1920 * 100vw));
+  aspect-ratio: 360 / 480;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  max-width: min(rm(480), calc(480 / 1920 * 100vw));
+  @include mq() {
+    display: none;
+  }
+}
+.p-recruit-message__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: rm(8);
+}
+.p-recruit-message__heading {
+  width: fit-content;
+  margin-inline: auto;
+}
+.p-recruit-message__title {
+  color: var(--color-accent);
+  font-size: rm(20);
+  font-weight: 700;
+  line-height: calc(40 / 20);
+  letter-spacing: calc(1 / 20 * 1em);
+  text-align: center;
+  margin-top: min(rm(64), calc(64 / 1920 * 100vw));
+}
+.p-recruit-message__texts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rm(24);
+  margin-top: min(rm(48), calc(48 / 1920 * 100vw));
+  @include mq() {
+    padding-inline: var(--padding-sp);
+  }
+}
+.p-recruit-message__text {
+  text-align: center;
+  font-size: rm(16);
+  font-weight: 400;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+  @include mq() {
+    font-size: rm(15);
+  }
+}
+.p-recruit-message__content {
+  margin-right: min(rm(100), calc(100 / 1920 * 100vw));
+  margin-top: min(rm(120), calc(120 / 1920 * 100vw));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: min(rm(35), calc(35 / 1920 * 100vw));
+  height: fit-content;
+  @include mq() {
+    display: none;
+  }
+}
+.p-recruit-message__wrapperImage01 {
+  aspect-ratio: 300 / 225;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  max-width: min(rm(300), calc(300 / 1920 * 100vw));
+  border-radius: rm(8);
+}
+.p-recruit-message__wrapperImage01 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: rm(8);
+}
+.p-recruit-message__wrapperImage02 {
+  margin-left: auto;
+  aspect-ratio: 360 / 270;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  max-width: min(rm(270), calc(270 / 1920 * 100vw));
+  border-radius: rm(8);
+}
+.p-recruit-message__wrapperImage02 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: rm(8);
+}
+
+.p-recruit-message__cards {
+  display: none;
+  @include mq() {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: rm(16);
+    margin-top: rm(40);
+    margin-inline: calc(50% - 50vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100vw;
+  }
+}
+
+.p-recruit-message__card {
+  border-radius: rm(8);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  max-width: 100%;
+  scroll-snap-align: start;
+  width: rm(200);
+}
+.p-recruit-message__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: rm(8);
+  object-position: top;
+}
+
+/*=====================
+ p-recruit-interview
+=====================*/
+.p-recruit-interview__heading {
+  width: fit-content;
+  margin-inline: auto;
+}
+.p-recruit-interview__inner {
+  @include mq() {
+    // padding-inline: 0;
+  }
+}
+.p-recruit-interview__items {
+  margin-top: rm(64);
+  display: grid;
+  grid-template-columns: 100%;
+  gap: rm(120);
+  @include mq() {
+    margin-top: rm(40);
+    gap: rm(40);
+    // overflow-x: clip;
+  }
+}
+
+/*=====================
+ p-recruit-schedule
+=====================*/
+.p-recruit-schedule__heading {
+  width: fit-content;
+  margin-inline: auto;
+}
+.p-recruit-schedule__content {
+  margin-top: rm(64);
+  margin-inline: auto;
+  width: fit-content;
+  @include mq() {
+    margin-top: rm(40);
+    width: 100%;
+    max-width: rm(400);
+  }
+}
+.p-recruit-schedule__button {
+  width: 100%;
+  max-width: rm(640);
+  margin-top: rm(160);
+  margin-inline: auto;
+  @include mq() {
+    width: 100%;
+    margin-top: rm(80);
+    max-width: rm(400);
+  }
+}
+.p-recruit-schedule__button .c-button03 {
+  @include mq() {
+    line-height: calc(24 / 16);
+  }
+}

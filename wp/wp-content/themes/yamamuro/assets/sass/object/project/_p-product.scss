@@ -1,0 +1,57 @@
+@use "../../global" as *;
+
+.p-product__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: rm(40);
+  @include mq() {
+    max-width: rm(400);
+    margin-inline: auto;
+    gap: rm(15);
+  }
+}
+.p-product__heading {
+  width: fit-content;
+  margin-inline: auto;
+  margin-top: rm(154);
+  margin-top: min(rm(154), calc(154 / 1920 * 100vw));
+  @include mq() {
+    margin-top: rm(80);
+  }
+}
+.p-product__title {
+  color: var(--color-accent);
+  text-align: center;
+  font-size: rm(20);
+  font-weight: 700;
+  line-height: calc(40 / 20);
+  letter-spacing: calc(1 / 20 * 1em);
+  margin-top: rm(64);
+  @include mq() {
+    margin-top: rm(40);
+  }
+}
+.p-product__texts {
+  margin-top: rm(32);
+  @include mq() {
+    margin-top: rm(24);
+  }
+}
+.p-product__text {
+  text-align: center;
+  font-size: rm(16);
+  font-weight: 400;
+  line-height: calc(32 / 16);
+  letter-spacing: calc(0.8 / 16 * 1em);
+}
+.p-product__items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: rm(80) rm(40);
+  margin-top: rm(80);
+  @include mq() {
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: rm(40);
+    gap: rm(32);
+  }
+}

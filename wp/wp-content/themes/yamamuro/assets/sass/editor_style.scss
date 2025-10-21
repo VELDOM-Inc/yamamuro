@@ -1,0 +1,7 @@
+@use "./global" as *;
+// @import "./block/**";
+
+.is-root-container {
+  @import "./_editor-style.scss";
+  font-family: var(--font-zen-kaku-gothic-new);
+}

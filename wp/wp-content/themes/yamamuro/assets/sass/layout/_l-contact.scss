@@ -1,0 +1,8 @@
+@use "../global" as *;
+
+.l-contact {
+  margin-block: rm(180);
+  @include mq() {
+    margin-block: rm(80);
+  }
+}

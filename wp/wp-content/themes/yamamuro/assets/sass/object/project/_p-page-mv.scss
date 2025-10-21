@@ -1,0 +1,22 @@
+@use "../../global" as *;
+
+.p-page-mv {
+  background: url($baseDir + "/images/common/mv-background@2x.png") center/cover no-repeat;
+  padding-block: rm(118) rm(38);
+  border-bottom: rm(2) var(--color-light-green)  solid;
+  @include mq() {
+    padding-block: rm(24) rm(18);
+    background-image: url($baseDir + "/images/common/mv-background-sp@2x.png");
+  }
+}
+.p-page-mv__inner.l-inner {
+  max-width: calc(rm(1280) + var(--padding-pc) * 2);
+  @include mq() {
+    max-width: r(600);
+  }
+}
+.p-page-mv__breadcrumbs {
+  margin-left: auto;
+  width: fit-content;
+  margin-top: rm(50);
+}

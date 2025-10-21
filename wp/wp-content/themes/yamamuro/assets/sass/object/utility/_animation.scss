@@ -1,0 +1,41 @@
+@use "../../global" as *;
+
+.js-splitText01,
+.js-splitText02 {
+  .text-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow-y: clip;
+  }
+  .after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+  }
+  .before {
+    display: flex;
+    align-items: center;
+  }
+  .before span,
+  .after span {
+    line-height: 1.1;
+    transition: color 0.3s ease-out; /*ease-outで余裕のある動きに*/
+  }
+  .after span {
+    translate: 0 100%;
+  }
+}
+
+// パララックス効果用
+.js-parallax {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 120%; // パララックス用に少し大きく
+    object-fit: cover;
+  }
+}

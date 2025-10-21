@@ -1,0 +1,30 @@
+@use "../../global" as *;
+
+.p-contact__inner.l-inner {
+  max-width: var(--inner-width-short);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include mq() {
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+.p-contact__text {
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(36 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  margin-top: rm(54);
+  @include mq() {
+    margin-top: rm(12);
+  }
+}
+.p-contact__button {
+  margin-top: rm(-16);
+  @include mq() {
+    margin-top: rm(26);
+  }
+}

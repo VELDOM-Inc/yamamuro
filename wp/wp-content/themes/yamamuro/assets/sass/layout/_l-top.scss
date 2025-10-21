@@ -1,0 +1,75 @@
+@use "../global" as *;
+
+.l-top-about {
+  margin-top: rm(120);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+
+/****************************
+.l-top-gradient
+****************************/
+.l-top-gradient {
+  position: relative;
+  background: var(--color-light-green-opacity);
+  padding-top: rm(340);
+  padding-bottom: rm(200);
+  margin-top: rm(-193);
+  z-index: 0;
+  @include mq() {
+    padding-top: rm(180);
+    padding-bottom: rm(64);
+    margin-top: rm(-90);
+  }
+}
+.l-top-gradient::before,
+.l-top-gradient::after {
+  content: "";
+  position: absolute;
+  width: rm(1120);
+  width: min(rm(1120), calc(1120 / 1920 * 100vw));
+  height: rm(640);
+  height: min(rm(640), calc(640 / 1920 * 100vw));
+  z-index: -1;
+}
+.l-top-gradient::before {
+  top: 0;
+  left: 0;
+  background: url($baseDir + "/images/common/gradation-background-left@2x.png") center/cover no-repeat;
+}
+.l-top-gradient::after {
+  bottom: 0;
+  right: 0;
+  background: url($baseDir + "/images/common/gradation-background-right@2x.png") center/cover no-repeat;
+}
+
+/****************************
+.l-top-boxes
+****************************/
+.l-top-boxes {
+  margin-top: rm(160);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+
+/****************************
+.l-top-news
+****************************/
+.l-top-news {
+  margin-top: rm(160);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}
+
+/****************************
+.l-top-recruit
+****************************/
+.l-top-recruit {
+  margin-top: rm(160);
+  @include mq() {
+    margin-top: rm(64);
+  }
+}

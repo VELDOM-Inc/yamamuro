@@ -1,0 +1,99 @@
+@use "../../global" as *;
+
+.p-box {
+  padding: rm(56) rm(40) rm(40);
+  border-radius: rm(8);
+  border: rm(1) solid var(--color-green);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  transition: background 0.3s ease;
+  background: url($baseDir + "/images/common/box-background01@2x.png") center/cover no-repeat;
+  @include mq() {
+    flex-direction: column;
+    justify-content: unset;
+    align-items: unset;
+    padding: rm(28) rm(12) rm(28) rm(20);
+  }
+}
+.p-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url($baseDir + "/images/common/box-background02@2x.png") center/cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+.p-box:hover::after {
+  opacity: 1;
+}
+.p-box__content {
+  padding-bottom: rm(12);
+  @include mq() {
+    padding-bottom: 0;
+    margin-left: auto;
+    margin-top: rm(8);
+  }
+}
+.p-box__text {
+  font-size: rm(18);
+  font-weight: 700;
+  line-height: calc(36 / 18);
+  letter-spacing: calc(0.9 / 18 * 1em);
+  display: inline-block;
+  padding-right: rm(65);
+  position: relative;
+  transition: color 0.3s ease;
+  @include mq() {
+    font-size: rm(16);
+  }
+}
+.p-box__text::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(8);
+  transform: translateY(-50%);
+  width: rm(32);
+  height: rm(32);
+  background-color: var(--color-green);
+  border-radius: rm(9999);
+  transition: all 0.3s ease;
+}
+.p-box__text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: rm(19);
+  transform: translateY(-50%);
+  mask-image: url($baseDir + "/images/common/icon-arrow.svg");
+  mask-position: center center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background: var(--color-accent);
+  width: rm(32);
+  height: rm(16);
+  transition: all 0.3s ease;
+}
+@include hover() {
+  .p-box:hover {
+    background: url($baseDir + "/images/common/box-background02@2x.png") center/cover no-repeat;
+  }
+  .p-box:hover .c-heading__en span {
+    background: var(--color-white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .p-box:hover .c-heading__jp span {
+    color: var(--color-white);
+  }
+  .p-box:hover .p-box__text {
+    color: var(--color-white);
+  }
+  .p-box:hover .p-box__text::after {
+    background: var(--color-white);
+  }
+}

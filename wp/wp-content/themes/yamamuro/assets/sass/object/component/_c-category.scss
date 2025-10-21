@@ -1,0 +1,47 @@
+@use "../../global" as *;
+
+.c-category {
+  font-size: rm(20);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: calc(1 / 20 * 1em);
+  width: 100%;
+  padding-bottom: rm(30);
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  transition: color 0.3s ease;
+  @include mq() {
+    // padding-inline: rm(48);
+    font-size: rm(16);
+    padding-bottom: min(calc(34 / 400 * 100vw), rm(34));
+  }
+}
+.c-category::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: min(calc(18 / 960 * 100vw), rm(18));
+  mask-position: center center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-image: url($baseDir + "/images/common/category-line.svg");
+  background: var(--color-accent);
+  transition: background 0.3s ease;
+  display: block;
+  @include mq() {
+    mask-image: url($baseDir + "/images/common/category-line-sp.svg");
+    height: min(calc(20 / 400 * 100vw), rm(20));
+  }
+}
+@include hover() {
+  .c-category:hover {
+    color: var(--color-accent);
+  }
+  .c-category:hover::before {
+    background: var(--color-green);
+  }
+}

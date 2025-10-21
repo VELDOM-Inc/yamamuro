@@ -1,0 +1,16 @@
+@use "../global" as *;
+
+.l-main {
+  padding-left: min(var(--padding-pc-left), var(--padding-pc-left-calc));
+  @include mq() {
+    padding-left: 0;
+  }
+}
+.l-main__breadcrumb {
+  margin-top: rm(-24);
+  margin-left: rm(300);
+  @include mq() {
+    margin-top: rm(16);
+    margin-left: 0;
+  }
+}
